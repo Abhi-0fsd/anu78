@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gifts Collections</title>
+
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    /* HEADER WITH BACK ICON */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .back-icon {
+      position: absolute;
+      left: 10px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #0056b3;
+      transition: 0.2s;
+    }
+
+    .back-icon:hover {
+      transform: scale(1.2);
+    }
+
+    h1 {
+      color: #0056b3;
+      margin: 0;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .slideshow-container {
+      width: 100%;
+      max-width: 1000px;   /* Bigger container */
+      margin: 0 auto;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .slide img {
+      width: 100%;
+      max-height: 80vh;   /* BIGGER IMAGES – Full screen height */
+      object-fit: contain;
+    }
+
+    .caption {
+      color: #fff;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+      width: 100%;
+      font-size: 1.4rem;
+      margin-top: -40px;
+    }
+
+    .dots-container {
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      height: 14px;
+      width: 14px;
+      margin: 0 5px;
+      display: inline-block;
+      background-color: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dot.active {
+      background-color: #0056b3;
+      width: 16px;
+      height: 16px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER WITH BACK ARROW -->
+  <div class="header">
+    <span class="back-icon" onclick="location.href='index.html'">&#8592;</span>
+    <h1>Gifts Collection</h1>
+  </div>
+
+  <div class="slideshow-container" onclick="nextSlide()">
+
+    <div class="slide">
+      <img src="https://i.postimg.cc/HkGtNXhY/Whats-App-Image-2025-11-11-at-21-44-54-04fbd41c.jpg" alt="Ganesh Toy">
+      <div class="caption">Ganesh Toy</div>
+    </div>
+
+    <div class="slide">
+      <img src="https://i.postimg.cc/JzQV7b8P/Whats-App-Image-2025-11-13-at-17-42-54-00c64266.jpg" alt="Cat Toy">
+      <div class="caption">Cat Toy</div>
+    </div>
+
+  </div>
+
+  <div class="dots-container">
+    <span class="dot" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide");
+    const dots = document.getElementsByClassName("dot");
+
+    function showSlide(index) {
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+        dots[i].classList.remove("active");
+      }
+      slides[index].style.display = "flex";
+      dots[index].classList.add("active");
+    }
+
+    function nextSlide() {
+      slideIndex = (slideIndex + 1) % slides.length;
+      showSlide(slideIndex);
+    }
+
+    function goToSlide(n) {
+      slideIndex = n;
+      showSlide(slideIndex);
+    }
+
+    showSlide(slideIndex);
+  </script>
+
+</body>
+</html>
